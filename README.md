@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# 🛍️ Quantum Store - Projeto de E-commerce Front-End
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Status do Projeto](https://img.shields.io/badge/status-concluído-brightgreen?style=for-the-badge)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)
 
-Currently, two official plugins are available:
+<br>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 [Acesse a Demonstração Ao Vivo](https://quantum-store-psi.vercel.app/)
 
-## React Compiler
+<br>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📝 Sobre o Projeto
 
-## Expanding the ESLint configuration
+**Quantum Store** é um projeto de e-commerce front-end completo, construído do zero para simular a jornada de compra de um usuário em uma loja virtual moderna. O objetivo foi criar uma aplicação de página única (SPA) rápida, responsiva e com uma experiência de usuário rica em interações e feedbacks visuais.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Este projeto serviu como um estudo aprofundado de gerenciamento de estado global em React, consumo de APIs, roteamento dinâmico e animações avançadas.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ✨ Features Principais
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Gerenciamento de Estado Global com Context API:** Todo o estado do carrinho de compras é gerenciado de forma centralizada, permitindo que componentes como a Navbar e a página do Carrinho reajam instantaneamente às ações do usuário.
+- **Persistência do Carrinho:** O conteúdo do carrinho é salvo no `localStorage` do navegador, garantindo que o usuário não perca seus itens ao atualizar a página ou fechar a aba.
+- **Roteamento Dinâmico:** Utilização do React Router DOM para criar páginas individuais para cada produto (`/produto/:id`), além das páginas principais da loja.
+- **Busca, Filtro e Ordenação:** A página de produtos conta com uma interface interativa para buscar produtos por nome, filtrar por categoria e ordenar os resultados por preço ou avaliação.
+- **Consumo de API Externa:** Todos os produtos e categorias são buscados em tempo real da `Fake Store API`.
+- **Animações e Transições:**
+  - Transições suaves de fade entre as páginas.
+  - Animações de entrada para componentes usando `Framer Motion`.
+  - Feedback visual animado ao adicionar itens ao carrinho.
+- **UX Polida:**
+  - **Skeleton Loading:** Exibição de "esqueletos" de layout enquanto os produtos são carregados, melhorando a percepção de performance.
+  - **Toast Notifications:** Feedbacks não-intrusivos para ações como "item adicionado" ou "item removido".
+  - **Zoom de Imagem:** Efeito de zoom ao passar o mouse sobre a imagem na página de detalhes do produto.
+- **Design Totalmente Responsivo:** A interface se adapta perfeitamente a desktops, tablets e celulares.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🛠️ Tecnologias Utilizadas
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **React com TypeScript**
+- **Vite**
+- **Tailwind CSS**
+- **Framer Motion** (para animações)
+- **React Router DOM** (para roteamento)
+- **React Icons** (para ícones)
+- **React Hot Toast** (para notificações)
+- **Vercel** (para o deploy)
+
+---
+
+## 🏁 Como Rodar Localmente
+
+```bash
+# 1. Clone este repositório
+git clone https://github.com/ghps2704/QuantumStore
+
+# 2. Navegue até a pasta do projeto
+cd react-ecommerce
+
+# 3. Instale as dependências
+npm install
+
+# 4. Inicie o servidor de desenvolvimento
+npm run dev
 ```
